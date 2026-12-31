@@ -1,4 +1,5 @@
 import Data from "@/res/data";
+import { useRouter } from "expo-router";
 import {
     Image,
     ScrollView,
@@ -9,15 +10,21 @@ import {
 } from "react-native";
 
 const ForYou = () => {
+  const nav = useRouter();
+
+  const goToViewAll = () => {
+    nav.push("/ViewAll");
+  };
+
   const renderForYouBookCovers = () => {
-    return Data.map((element, index) => {
+    return Data.filter((element) => element.forYou).map((element, index) => {
       return (
-        <View key={index}>
+        <TouchableOpacity key={index}>
           <Image
             source={{ uri: element.image }}
             style={styles.forYouBookCovers}
           />
-        </View>
+        </TouchableOpacity>
       );
     });
   };
@@ -26,7 +33,7 @@ const ForYou = () => {
     <View>
       <View style={styles.forYouHeader}>
         <Text style={styles.forYouTitle}>For You</Text>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={goToViewAll}>
           <Text style={styles.viewAllText}>View All</Text>
         </TouchableOpacity>
       </View>
