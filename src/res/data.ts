@@ -9,6 +9,10 @@ const Data = [
     sales: 77000000,
     releaseDate: "02-07-1998",
     comingSoon: false,
+    description:
+      "Harry Potter returns to Hogwarts for his second year,\nwhere mysterious attacks begin turning students to stone.\
+     With the help of Ron and Hermione, he investigates the legend of the Chamber of Secrets.\
+    A dark secret buried within Hogwarts threatens the entire school, and Harry must confront an ancient evil.",
     tags: [{ name: "Fantasy" }, { name: "Adventure" }],
     forYou: true,
   },
@@ -41,7 +45,7 @@ const Data = [
     name: "Salem's Lot",
     image: Images.salemsLot,
     author: "Stephen King",
-    price: 300,
+    price: 90,
     sales: 3000000,
     releaseDate: "17-10-1975",
     tags: [{ name: "Horror" }, { name: "Fiction" }],

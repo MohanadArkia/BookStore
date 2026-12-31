@@ -8,8 +8,7 @@ import {
   FlatList,
   StyleSheet,
   Text,
-  TouchableOpacity,
-  View,
+  View
 } from "react-native";
 
 const index = () => {
@@ -51,13 +50,7 @@ const index = () => {
         <FlatList
           data={sortedBooks}
           keyExtractor={(item) => item.name}
-          renderItem={({ item }) => {
-            return (
-              <TouchableOpacity>
-                <BookCard {...item} />
-              </TouchableOpacity>
-            );
-          }}
+          renderItem={({ item }) => <BookCard {...item} />}
           ListEmptyComponent={
             <View style={styles.emptyUpcomingBooks}>
               <Text style={styles.emptyText}>No upcoming books</Text>

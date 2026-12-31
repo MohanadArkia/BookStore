@@ -1,18 +1,20 @@
-import { Image, StyleSheet, Text, View } from "react-native";
+import { useRouter } from "expo-router";
+import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import Tags from "./Tags";
 
 const BookCard = (props: any) => {
-  const { name, image, author, price, tags } = props;
+  const { name, image, author, description, price, tags } = props;
+  const nav = useRouter();
 
-  const renderTags = () => {
-    return tags.map((element: { name: string }, index: number) => (
-      <Text key={index} style={styles.tags}>
-        {element.name}
-      </Text>
-    ));
+  const goToBookInfo = () => {
+    nav.push({
+      pathname: "/BookInfo",
+      params: { ...props, tags: JSON.stringify(tags) },
+    });
   };
 
   return (
-    <View style={styles.bookCardContainer}>
+    <TouchableOpacity style={styles.bookCardContainer} onPress={goToBookInfo}>
       <Image source={image} style={styles.image} />
       <View style={styles.bookDetailsContainer}>
         <View>
@@ -20,11 +22,11 @@ const BookCard = (props: any) => {
           <Text style={styles.bookAuthor}>{author}</Text>
         </View>
         <View>
-          <Text style={styles.bookPrice}>{price} $</Text>
-          <View style={styles.tagsContainer}>{renderTags()}</View>
+          <Text style={styles.bookPrice}>{price}$</Text>
+          <Tags tags={tags} />
         </View>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 };
 
@@ -60,21 +62,5 @@ const styles = StyleSheet.create({
   bookAuthor: {
     color: "#0B8C7C",
     fontSize: 18,
-  },
-
-  tagsContainer: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 8,
-    marginTop: 10,
-  },
-
-  tags: {
-    backgroundColor: "#665230",
-    color: "#FFEEC1",
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 20,
-    fontSize: 15,
   },
 });
