@@ -3,13 +3,7 @@ import Data from "@/res/data";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
-import {
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
-} from "react-native";
+import { ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
 
 const ViewAll = () => {
   const nav = useRouter();
@@ -30,13 +24,17 @@ const ViewAll = () => {
 
   return (
     <View style={styles.viewAllContainer}>
-      <Header />
-      <View style={styles.viewAllHeader}>
-        <TouchableOpacity style={styles.goBack} onPress={goBack}>
-          <Ionicons name="arrow-back-circle-sharp" size={50} color="#FFEEC1" />
-        </TouchableOpacity>
-        <Text style={styles.viewAllTitle}>View All</Text>
-      </View>
+      <Header
+        icon={
+          <TouchableOpacity style={styles.goBack} onPress={goBack}>
+            <Ionicons
+              name="arrow-back-circle-sharp"
+              size={50}
+              color="#0B8C7C"
+            />
+          </TouchableOpacity>
+        }
+      />
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
         {renderAllForYouBooks()}
       </ScrollView>

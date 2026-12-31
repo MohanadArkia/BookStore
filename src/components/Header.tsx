@@ -2,13 +2,14 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-const Header = () => {
+const Header = (props: any) => {
+  const { icon } = props;
   return (
     <View style={styles.headerContainer}>
       <View style={styles.logoAndNameContainer}>
         <View style={styles.groupingLogoAndName}>
           <View style={styles.boxLogo}>
-            <Ionicons name="bookmark" size={40} color="#04332D" />
+            {icon || <Ionicons name="bookmark" size={40} color="#04332D" />}
           </View>
           <View style={styles.logoTextContainer}>
             <Text style={styles.storeName}>Mohanad</Text>

@@ -1,19 +1,33 @@
 import Header from "@/components/Header";
 import Tags from "@/components/Tags";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { Image } from "expo-image";
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 const BookInfo = () => {
   const params = useLocalSearchParams();
 
   const parsedTags = JSON.parse(params.tags as string);
+  const nav = useRouter();
 
+  const goBack = () => {
+    nav.back();
+  };
   return (
     <View style={styles.bookInfoContainer}>
-      <Header />
-
+      <Header
+        icon={
+          <TouchableOpacity style={styles.goBack} onPress={goBack}>
+            <Ionicons
+              name="arrow-back-circle-sharp"
+              size={50}
+              color="#0B8C7C"
+            />
+          </TouchableOpacity>
+        }
+      />
       <Image source={params.image} style={styles.image} />
       <View style={styles.nameAndIconsContainer}>
         <Text style={styles.bookName}>{params.name}</Text>
@@ -102,7 +116,7 @@ const styles = StyleSheet.create({
   },
   footer: {
     width: "100%",
-    height: "17%",
+    height: "20%",
     marginTop: "5%",
     backgroundColor: "#032924",
     alignItems: "center",
@@ -148,5 +162,8 @@ const styles = StyleSheet.create({
     color: "#032924",
     fontWeight: "bold",
     fontSize: 25,
+  },
+  goBack: {
+    marginHorizontal: "5%",
   },
 });

@@ -19,12 +19,12 @@ const ForYou = () => {
   const renderForYouBookCovers = () => {
     return Data.filter((element) => element.forYou).map((element, index) => {
       return (
-        <TouchableOpacity key={index}>
+        <View key={index}>
           <Image
             source={{ uri: element.image }}
             style={styles.forYouBookCovers}
           />
-        </TouchableOpacity>
+        </View>
       );
     });
   };
