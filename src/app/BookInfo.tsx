@@ -6,7 +6,13 @@ import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useContext } from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
 const BookInfo = () => {
   const params = useLocalSearchParams();
@@ -61,25 +67,27 @@ const BookInfo = () => {
           </TouchableOpacity>
         }
       />
-      <Image source={params.image} style={styles.image} />
-      <View style={styles.nameAndIconsContainer}>
-        <Text style={styles.bookName}>{params.name}</Text>
-        <TouchableOpacity>
-          <MaterialCommunityIcons
-            name="bookmark-plus"
-            size={40}
-            color="#0B8C7C"
-          />
-        </TouchableOpacity>
-      </View>
-      <View style={styles.authorAndTagsContainer}>
-        <View>
-          <Text style={styles.bookAuthor}>{params.author}</Text>
-
-          <Text style={styles.bookDescription}>{params.description}</Text>
-          <Tags tags={parsedTags} />
+      <ScrollView>
+        <Image source={params.image} style={styles.image} />
+        <View style={styles.nameAndIconsContainer}>
+          <Text style={styles.bookName}>{params.name}</Text>
+          <TouchableOpacity>
+            <MaterialCommunityIcons
+              name="bookmark-plus"
+              size={40}
+              color="#0B8C7C"
+            />
+          </TouchableOpacity>
         </View>
-      </View>
+        <View style={styles.authorAndTagsContainer}>
+          <View>
+            <Text style={styles.bookAuthor}>{params.author}</Text>
+
+            <Text style={styles.bookDescription}>{params.description}</Text>
+            <Tags tags={parsedTags} />
+          </View>
+        </View>
+      </ScrollView>
       <View style={styles.footer}>
         <View style={styles.buttonsContainer}>
           <TouchableOpacity style={styles.addToCartBtn} onPress={addToCart}>
@@ -101,7 +109,6 @@ const styles = StyleSheet.create({
   bookInfoContainer: {
     flex: 1,
     backgroundColor: "#04332D",
-    alignItems: "center",
   },
   tags: {
     backgroundColor: "#665230",
@@ -113,8 +120,10 @@ const styles = StyleSheet.create({
   },
   image: {
     width: "60%",
-    height: "50%",
+    height: 350,
     resizeMode: "contain",
+    alignSelf: "center",
+    marginTop: 10,
   },
   authorAndTagsContainer: {
     width: "90%",
@@ -149,11 +158,12 @@ const styles = StyleSheet.create({
   },
   footer: {
     width: "100%",
-    height: "20%",
-    marginTop: "5%",
+    minHeight: 110,
     backgroundColor: "#032924",
     alignItems: "center",
+    justifyContent: "center",
   },
+
   addToCartBtn: {
     backgroundColor: "#032924",
     borderWidth: 1,
@@ -164,12 +174,13 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
+
   buttonsContainer: {
     justifyContent: "space-around",
     alignItems: "center",
     width: "100%",
-    height: "100%",
     flexDirection: "row",
+    paddingVertical: 15,
   },
   addToCartTxt: {
     color: "#FFEEC1",
@@ -198,5 +209,15 @@ const styles = StyleSheet.create({
   },
   goBack: {
     marginHorizontal: "5%",
+  },
+
+  scrollView: {
+    flex: 1,
+    width: "100%",
+  },
+
+  scrollContent: {
+    alignItems: "center",
+    paddingBottom: 20,
   },
 });
