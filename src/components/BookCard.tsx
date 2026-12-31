@@ -22,7 +22,7 @@ const BookCard = (props: any) => {
           <Text style={styles.bookAuthor}>{author}</Text>
         </View>
         <View>
-          <Text style={styles.bookPrice}>{price}$</Text>
+          <Text style={styles.bookPrice}>{price}₪</Text>
           <Tags tags={tags} />
         </View>
       </View>

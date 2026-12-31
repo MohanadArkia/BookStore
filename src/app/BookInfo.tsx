@@ -1,9 +1,11 @@
 import Header from "@/components/Header";
 import Tags from "@/components/Tags";
+import AppContext from "@/store/AppContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
+import { useContext } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 const BookInfo = () => {
@@ -11,10 +13,41 @@ const BookInfo = () => {
 
   const parsedTags = JSON.parse(params.tags as string);
   const nav = useRouter();
+  const { cart, setCart } = useContext(AppContext);
+
+  const onBuyPress = () => {
+    addToCart();
+    nav.push("/CheckOut");
+  };
+
+  const addToCart = () => {
+    const cartItem = {
+      name: params.name,
+      image: params.image,
+      author: params.author,
+      price: Number(params.price),
+      quantity: 1,
+    };
+
+    const existingBook = cart.some((item: any) => item.name === params.name);
+
+    if (existingBook) {
+      setCart((prevCart: any) =>
+        prevCart.map((item: any) =>
+          item.name === params.name
+            ? { ...item, quantity: item.quantity + 1 }
+            : item,
+        ),
+      );
+    } else {
+      setCart((prevCart: any) => [...prevCart, cartItem]);
+    }
+  };
 
   const goBack = () => {
     nav.back();
   };
+
   return (
     <View style={styles.bookInfoContainer}>
       <Header
@@ -49,10 +82,10 @@ const BookInfo = () => {
       </View>
       <View style={styles.footer}>
         <View style={styles.buttonsContainer}>
-          <TouchableOpacity style={styles.addToCartBtn}>
+          <TouchableOpacity style={styles.addToCartBtn} onPress={addToCart}>
             <Text style={styles.addToCartTxt}>ADD TO CART</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.buyBtn}>
+          <TouchableOpacity style={styles.buyBtn} onPress={onBuyPress}>
             <Text style={styles.buyBtnTxt}>BUY</Text>
             <Text style={styles.price}>INS. {params.price}</Text>
           </TouchableOpacity>
