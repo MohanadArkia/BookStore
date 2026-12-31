@@ -21,7 +21,7 @@ const Data = [
     sales: 2500000,
     releaseDate: "15-09-1986",
     tags: [{ name: "Horror" }],
-    comingSoon: true,
+    comingSoon: false,
     forYou: true,
   },
 
@@ -45,7 +45,7 @@ const Data = [
     sales: 3000000,
     releaseDate: "17-10-1975",
     tags: [{ name: "Horror" }, { name: "Fiction" }],
-    comingSoon: true,
+    comingSoon: false,
     forYou: true,
   },
 ];

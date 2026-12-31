@@ -4,7 +4,13 @@ import Header from "@/components/Header";
 import Sort from "@/components/Sort";
 import Data from "@/res/data";
 import { useState } from "react";
-import { FlatList, StyleSheet, View } from "react-native";
+import {
+  FlatList,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
 const index = () => {
   const [activeCategory, setActiveCategory] = useState("Best Seller");
@@ -40,18 +46,33 @@ const index = () => {
 
   const renderBooks = () => {
     return (
-      <FlatList
-        data={sortedBooks}
-        keyExtractor={(item) => item.name}
-        renderItem={({ item }) => <BookCard {...item} />}
-      />
+      <View style={styles.bodyContainer}>
+        <Sort onSortChange={setActiveCategory} />
+        <FlatList
+          data={sortedBooks}
+          keyExtractor={(item) => item.name}
+          renderItem={({ item }) => {
+            return (
+              <TouchableOpacity>
+                <BookCard {...item} />
+              </TouchableOpacity>
+            );
+          }}
+          ListEmptyComponent={
+            <View style={styles.emptyUpcomingBooks}>
+              <Text style={styles.emptyText}>No upcoming books</Text>
+            </View>
+          }
+          contentContainerStyle={styles.listContent}
+        />
+      </View>
     );
   };
   return (
     <View style={styles.container}>
       <Header />
       <ForYou />
-      <Sort onSortChange={setActiveCategory} />
+
       {renderBooks()}
     </View>
   );
@@ -63,5 +84,24 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#04332D",
+  },
+  bodyContainer: {
+    flex: 1,
+    backgroundColor: "#032924",
+    borderRadius: 60,
+    marginTop: "10%",
+  },
+  emptyText: {
+    color: "#FFEEC1",
+    fontSize: 30,
+  },
+  emptyUpcomingBooks: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  listContent: {
+    flexGrow: 1,
   },
 });
